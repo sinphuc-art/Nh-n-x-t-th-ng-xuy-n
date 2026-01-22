@@ -1,0 +1,73 @@
+HTML
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Trợ lý Nhận xét Lớp 4 - TT 27</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; max-width: 800px; margin: auto; background: #f4f7f6; }
+        .container { background: white; padding: 20px; border-radius: 8px; shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        select, button { padding: 10px; margin: 5px 0; width: 100%; border-radius: 5px; border: 1px solid #ddd; }
+        button { background: #28a745; color: white; cursor: pointer; font-weight: bold; }
+        #result { margin-top: 20px; padding: 15px; background: #e9ecef; border-left: 5px solid #28a745; min-height: 50px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Trợ lý Nhận xét Học sinh Lớp 4 (TT 27)</h2>
+        
+        <label>Chọn môn học/Hoạt động:</label>
+        <select id="monHoc">
+            <option value="Toán">Toán học</option>
+            <option value="Tiếng Việt">Tiếng Việt</option>
+            <option value="DaoDuc">Đạo đức/Kỹ năng</option>
+        </select>
+
+        <label>Mức độ đạt được:</label>
+        <select id="mucDo">
+            <option value="tot">Hoàn thành tốt (Khen ngợi)</option>
+            <option value="dat">Hoàn thành (Cần cố gắng)</option>
+            <option value="canCoGang">Chưa hoàn thành (Biện pháp hỗ trợ)</option>
+        </select>
+
+        <label>Loại nhận xét:</label>
+        <select id="loaiNX">
+            <option value="tx">Nhận xét thường xuyên</option>
+            <option value="dk">Nhận xét định kỳ (Cuối kỳ)</option>
+        </select>
+
+        <button onclick="taoNhanXet()">Tạo nhận xét ngay</button>
+
+        <div id="result" onclick="copyText()">Kết quả sẽ hiện ở đây (Bấm để copy)</div>
+    </div>
+
+    <script>
+        const data = {
+            "Toán": {
+                "tot": { tx: "Em nắm vững kiến thức, tính toán chính xác. Đáng khen!", dk: "Hoàn thành tốt nội dung môn học. Tư duy logic tốt, thực hiện thành thạo các phép tính với số tự nhiên." },
+                "dat": { tx: "Em hiểu bài nhưng cần tính toán cẩn thận hơn ở các bài toán có lời văn.", dk: "Hoàn thành chương trình môn học. Cần rèn thêm kỹ năng giải toán có lời văn và đơn vị đo diện tích." }
+            },
+            "Tiếng Việt": {
+                "tot": { tx: "Em đọc diễn cảm tốt, câu văn dùng từ phong phú.", dk: "Năng lực ngôn ngữ tốt. Viết văn có cảm xúc, trình bày bài sạch sẽ, chữ viết đúng mẫu." },
+                "dat": { tx: "Em đọc to rõ ràng, cần chú ý ngắt nghỉ đúng dấu câu.", dk: "Hoàn thành chương trình. Cần rèn thêm cách dùng từ đặt câu để bài văn sinh động hơn." }
+            }
+        };
+
+        function taoNhanXet() {
+            const mon = document.getElementById('monHoc').value;
+            const muc = document.getElementById('mucDo').value;
+            const loai = document.getElementById('loaiNX').value;
+            
+            let cau = data[mon]?.[muc]?.[loai] || "Dữ liệu đang được cập nhật...";
+            document.getElementById('result').innerText = cau;
+        }
+
+        function copyText() {
+            const text = document.getElementById('result').innerText;
+            navigator.clipboard.writeText(text);
+            alert("Đã copy nhận xét!");
+        }
+    </script>
+</body>
+</html>
