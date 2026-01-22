@@ -4,70 +4,182 @@ HTML
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <title>Trợ lý Nhận xét Lớp 4 - TT 27</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trợ lý Giáo viên Lớp 4 - TT27</title>
     <style>
-        body { font-family: sans-serif; padding: 20px; line-height: 1.6; max-width: 800px; margin: auto; background: #f4f7f6; }
-        .container { background: white; padding: 20px; border-radius: 8px; shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        select, button { padding: 10px; margin: 5px 0; width: 100%; border-radius: 5px; border: 1px solid #ddd; }
-        button { background: #28a745; color: white; cursor: pointer; font-weight: bold; }
-        #result { margin-top: 20px; padding: 15px; background: #e9ecef; border-left: 5px solid #28a745; min-height: 50px; }
+        :root { --primary: #2c3e50; --secondary: #27ae60; --light: #f4f7f6; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--light); color: var(--primary); margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: var(--secondary); font-size: 24px; margin-bottom: 20px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        label { font-weight: bold; display: block; margin-bottom: 5px; font-size: 14px; }
+        select, input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; outline: none; }
+        .full-width { grid-column: span 2; }
+        button { background: var(--secondary); color: white; border: none; padding: 12px; border-radius: 6px; cursor: pointer; width: 100%; font-size: 16px; font-weight: bold; transition: 0.3s; }
+        button:hover { background: #219150; }
+        #output { margin-top: 20px; padding: 15px; background: #e8f5e9; border-left: 5px solid var(--secondary); border-radius: 4px; position: relative; cursor: pointer; }
+        #output:active { background: #c8e6c9; }
+        .hint { font-size: 12px; color: #666; text-align: center; margin-top: 10px; }
+        .badge { display: inline-block; background: #e74c3c; color: white; padding: 2px 8px; border-radius: 10px; font-size: 11px; margin-bottom: 10px; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h2>Trợ lý Nhận xét Học sinh Lớp 4 (TT 27)</h2>
-        
-        <label>Chọn môn học/Hoạt động:</label>
-        <select id="monHoc">
-            <option value="Toán">Toán học</option>
-            <option value="Tiếng Việt">Tiếng Việt</option>
-            <option value="DaoDuc">Đạo đức/Kỹ năng</option>
-        </select>
 
-        <label>Mức độ đạt được:</label>
-        <select id="mucDo">
-            <option value="tot">Hoàn thành tốt (Khen ngợi)</option>
-            <option value="dat">Hoàn thành (Cần cố gắng)</option>
-            <option value="canCoGang">Chưa hoàn thành (Biện pháp hỗ trợ)</option>
-        </select>
+<div class="container">
+    <h1>🚀 Trợ lý Nhận xét Lớp 4 (TT27)</h1>
+    <div id="current-info" class="badge">Đang xác định tuần học...</div>
 
-        <label>Loại nhận xét:</label>
-        <select id="loaiNX">
-            <option value="tx">Nhận xét thường xuyên</option>
-            <option value="dk">Nhận xét định kỳ (Cuối kỳ)</option>
-        </select>
-
-        <button onclick="taoNhanXet()">Tạo nhận xét ngay</button>
-
-        <div id="result" onclick="copyText()">Kết quả sẽ hiện ở đây (Bấm để copy)</div>
+    <div class="grid">
+        <div>
+            <label>Chọn Tuần học:</label>
+            <select id="tuan"></select>
+        </div>
+        <div>
+            <label>Môn học / NLPC:</label>
+            <select id="linhVuc" onchange="updateMucTieu()">
+                <optgroup label="Môn học">
+                    <option value="Toan">Toán học</option>
+                    <option value="TiengViet">Tiếng Việt</option>
+                    <option value="KhoaHoc">Khoa học</option>
+                    <option value="LS-DL">Lịch sử & Địa lý</option>
+                </optgroup>
+                <optgroup label="Năng lực & Phẩm chất">
+                    <option value="TuChu">Tự chủ và tự học</option>
+                    <option value="GiaoTiep">Giao tiếp và hợp tác</option>
+                    <option value="PhanPhamChat">Phẩm chất (Chăm chỉ, Trách nhiệm...)</option>
+                </optgroup>
+            </select>
+        </div>
+        <div class="full-width">
+            <label>Mức độ đạt được:</label>
+            <select id="mucDo">
+                <option value="tot">Hoàn thành Tốt (Khen ngợi/Sáng tạo)</option>
+                <option value="dat">Hoàn thành (Đạt yêu cầu/Cần rèn thêm)</option>
+                <option value="can">Chưa hoàn thành (Cần hỗ trợ đặc biệt)</option>
+            </select>
+        </div>
     </div>
 
-    <script>
-        const data = {
-            "Toán": {
-                "tot": { tx: "Em nắm vững kiến thức, tính toán chính xác. Đáng khen!", dk: "Hoàn thành tốt nội dung môn học. Tư duy logic tốt, thực hiện thành thạo các phép tính với số tự nhiên." },
-                "dat": { tx: "Em hiểu bài nhưng cần tính toán cẩn thận hơn ở các bài toán có lời văn.", dk: "Hoàn thành chương trình môn học. Cần rèn thêm kỹ năng giải toán có lời văn và đơn vị đo diện tích." }
+    <button onclick="generateComment()">TẠO NHẬN XÉT NGAY</button>
+
+    <div id="output" onclick="copyResult()">
+        Bấm nút để tạo câu nhận xét phù hợp với chương trình lớp 4...
+    </div>
+    <p class="hint">Mẹo: Bấm vào nội dung nhận xét để Copy nhanh vào phần mềm điểm.</p>
+</div>
+
+<script>
+// Dữ liệu lộ trình 35 tuần Lớp 4
+const data35Tuan = {
+    "T1-T9": {
+        Toan: "số có nhiều chữ số, các phép tính cộng trừ đơn giản",
+        TiengViet: "danh từ, động từ và bài văn kể chuyện",
+        "LS-DL": "vùng Trung du và Miền núi Bắc Bộ",
+        KhoaHoc: "tính chất của nước và không khí"
+    },
+    "T10-T18": {
+        Toan: "nhân, chia cho số có nhiều chữ số, tính chất phép nhân",
+        TiengViet: "tính từ, văn miêu tả đồ vật và cây cối",
+        "LS-DL": "vùng Đồng bằng Bắc Bộ và văn hóa Thăng Long",
+        KhoaHoc: "năng lượng, âm thanh và ánh sáng"
+    },
+    "T19-T27": {
+        Toan: "phân số, các phép tính với phân số, dấu hiệu chia hết",
+        TiengViet: "trạng ngữ, văn miêu tả con vật",
+        "LS-DL": "vùng Duyên hải miền Trung và Tây Nguyên",
+        KhoaHoc: "chuỗi thức ăn và thực vật, động vật"
+    },
+    "T28-T35": {
+        Toan: "số thập phân cơ bản, ôn tập tổng hợp và đo lường",
+        TiengViet: "ôn tập các kiểu câu, văn miêu tả tổng hợp",
+        "LS-DL": "vùng Nam Bộ và chủ quyền biển đảo",
+        KhoaHoc: "nấm, vi khuẩn và bảo vệ môi trường"
+    }
+};
+
+// Khởi tạo danh sách tuần
+const selectTuan = document.getElementById('tuan');
+for (let i = 1; i <= 35; i++) {
+    let opt = document.createElement('option');
+    opt.value = i;
+    opt.innerHTML = 'Tuần ' + i;
+    selectTuan.appendChild(opt);
+}
+
+// Tự động chọn tuần theo thời gian thực (Giả định bắt đầu học từ 05/09)
+function autoSetWeek() {
+    const startDate = new Date(new Date().getFullYear(), 8, 5); // Ngày 5 tháng 9
+    const today = new Date();
+    if (today > startDate) {
+        const diff = Math.floor((today - startDate) / (7 * 24 * 60 * 60 * 1000)) + 1;
+        const currentWeek = diff > 35 ? 35 : diff;
+        selectTuan.value = currentWeek;
+        document.getElementById('current-info').innerText = "Hôm nay thuộc Tuần học thứ: " + currentWeek;
+    }
+}
+autoSetWeek();
+
+function getThoiKy(t) {
+    if (t <= 9) return "T1-T9";
+    if (t <= 18) return "T10-T18";
+    if (t <= 27) return "T19-T27";
+    return "T28-T35";
+}
+
+function generateComment() {
+    const tuan = document.getElementById('tuan').value;
+    const linhVuc = document.getElementById('linhVuc').value;
+    const mucDo = document.getElementById('mucDo').value;
+    const thoiKy = getThoiKy(tuan);
+    
+    let comment = "";
+    
+    // Logic nhận xét Môn học
+    if (data35Tuan[thoiKy][linhVuc]) {
+        const kt = data35Tuan[thoiKy][linhVuc];
+        if (mucDo === 'tot') {
+            comment = `Em nắm rất vững kiến thức về ${kt}. Kỹ năng thực hành tốt và trình bày bài khoa học.`;
+        } else if (mucDo === 'dat') {
+            comment = `Em hiểu bài về ${kt}, tuy nhiên đôi lúc còn nhầm lẫn nhỏ, cần kiểm tra lại bài sau khi làm.`;
+        } else {
+            comment = `Em cần tập trung hơn khi học về ${kt}. Gia đình nên cùng em ôn tập thêm các dạng bài tập tuần này.`;
+        }
+    } 
+    // Logic nhận xét NLPC
+    else {
+        const nlpc = {
+            "TuChu": {
+                "tot": "Có ý thức tự học tốt, chủ động chuẩn bị đồ dùng học tập và tự hoàn thành các nhiệm vụ.",
+                "dat": "Hoàn thành các nhiệm vụ học tập, tuy nhiên cần sự nhắc nhở thường xuyên hơn từ giáo viên.",
+                "can": "Chưa tự giác trong học tập, cần rèn luyện thói quen tự thực hiện công việc cá nhân."
             },
-            "Tiếng Việt": {
-                "tot": { tx: "Em đọc diễn cảm tốt, câu văn dùng từ phong phú.", dk: "Năng lực ngôn ngữ tốt. Viết văn có cảm xúc, trình bày bài sạch sẽ, chữ viết đúng mẫu." },
-                "dat": { tx: "Em đọc to rõ ràng, cần chú ý ngắt nghỉ đúng dấu câu.", dk: "Hoàn thành chương trình. Cần rèn thêm cách dùng từ đặt câu để bài văn sinh động hơn." }
+            "GiaoTiep": {
+                "tot": "Mạnh dạn, tự tin trong giao tiếp, biết lắng nghe và hợp tác nhóm rất hiệu quả.",
+                "dat": "Giao tiếp hòa đồng với bạn bè, cần tích cực hơn trong các hoạt động thảo luận nhóm.",
+                "can": "Còn nhút nhát, chưa tự tin phát biểu ý kiến trước lớp."
+            },
+            "PhanPhamChat": {
+                "tot": "Em rất chăm chỉ, trung thực và có trách nhiệm cao trong các hoạt động chung của lớp.",
+                "dat": "Có ý thức kỷ luật, thực hiện tốt nội quy trường lớp.",
+                "can": "Cần chú ý hơn về việc giữ gìn vệ sinh chung và đi học đúng giờ."
             }
         };
+        comment = nlpc[linhVuc][mucDo];
+    }
 
-        function taoNhanXet() {
-            const mon = document.getElementById('monHoc').value;
-            const muc = document.getElementById('mucDo').value;
-            const loai = document.getElementById('loaiNX').value;
-            
-            let cau = data[mon]?.[muc]?.[loai] || "Dữ liệu đang được cập nhật...";
-            document.getElementById('result').innerText = cau;
-        }
+    document.getElementById('output').innerText = comment;
+}
 
-        function copyText() {
-            const text = document.getElementById('result').innerText;
-            navigator.clipboard.writeText(text);
-            alert("Đã copy nhận xét!");
-        }
-    </script>
+function copyResult() {
+    const text = document.getElementById('output').innerText;
+    navigator.clipboard.writeText(text);
+    const originalText = document.getElementById('output').style.background;
+    document.getElementById('output').style.background = "#c8e6c9";
+    setTimeout(() => {
+        document.getElementById('output').style.background = "#e8f5e9";
+    }, 500);
+}
+</script>
+
 </body>
 </html>
