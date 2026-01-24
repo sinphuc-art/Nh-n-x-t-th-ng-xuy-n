@@ -1,0 +1,21 @@
+{
+  "TV_T": ["Đọc lưu loát, diễn cảm. Viết văn có sáng tạo, dùng từ gợi tả tốt.", "Nắm vững quy tắc chính tả, đoạn văn trình bày sạch sẽ, giàu cảm xúc."],
+  "TV_H": ["Hoàn thành các bài tập tiếng Việt. Đọc rõ ràng, viết đúng cấu trúc câu.", "Nắm được nội dung bài đọc, chữ viết cẩn thận, đúng độ cao."],
+  "TV_C": ["Tốc độ đọc còn chậm, hay sai lỗi chính tả. Cần luyện viết nhiều hơn.", "Chưa xác định đúng yêu cầu bài tập làm văn. Cần rèn cách đặt câu."],
+  "TOAN_T": ["Tính toán chính xác, nhanh nhẹn. Có tư duy giải toán logic, sáng tạo.", "Nắm vững các biểu thức chứa chữ và tính chất của phép tính."],
+  "TOAN_H": ["Tính toán đúng các phép tính cơ bản. Hoàn thành bài tập theo yêu cầu.", "Nắm được cách giải bài toán có lời văn và đơn vị đo lường."],
+  "TOAN_C": ["Thực hiện phép tính cộng, trừ còn hay nhầm lẫn. Cần học thuộc bảng nhân.", "Chưa nắm vững quy tắc giải toán có lời văn. Cần sự hỗ trợ thêm."],
+  "KH_T": ["Hiểu sâu kiến thức về vật chất và năng lượng. Kỹ năng thí nghiệm tốt.", "Nắm vững vòng tuần hoàn của nước và vai trò của không khí."],
+  "KH_H": ["Biết cách bảo vệ môi trường và sử dụng nước tiết kiệm.", "Nắm được các kiến thức cơ bản về ánh sáng và nhiệt độ."],
+  "KH_C": ["Chưa ghi nhớ được các thành phần của không khí. Cần chú ý bài giảng hơn."],
+  "LS_T": ["Ghi nhớ tốt các mốc lịch sử. Hiểu rõ đặc điểm địa lý các vùng miền.", "Trình bày được các sự kiện lịch sử tiêu biểu của địa phương."],
+  "LS_H": ["Biết sử dụng lược đồ và bản đồ để tìm hiểu kiến thức.", "Hoàn thành các nội dung học tập về thiên nhiên và con người Việt Nam."],
+  "LS_C": ["Kỹ năng xem bản đồ còn hạn chế. Cần chú ý ghi nhớ các mốc sự kiện."],
+  "DD_T": ["Luôn gương mẫu, biết quan tâm và giúp đỡ mọi người xung quanh.", "Thực hiện tốt các chuẩn mực đạo đức, có lối sống văn minh."],
+  "DD_H": ["Có thái độ đúng mực, thực hiện tốt nội quy trường lớp.", "Biết phân biệt hành vi đúng sai và rèn luyện đạo đức tốt."],
+  "DD_C": ["Cần tự giác hơn trong việc thực hiện các chuẩn mực đạo đức lớp học."],
+  "MT_T": ["Bố cục bài vẽ cân đối, màu sắc hài hòa và có ý tưởng sáng tạo.", "Năng khiếu thẩm mỹ tốt, thể hiện rõ chủ đề trong từng bài vẽ."],
+  "MT_H": ["Hoàn thành bài vẽ theo yêu cầu của giáo viên. Màu sắc rõ ràng.", "Biết cách sử dụng đường nét để trang trí và tạo hình cơ bản."],
+  "TNXP_T": ["Tích cực, năng động trong các hoạt động tập thể. Có khả năng lãnh đạo nhóm.", "Thực hiện tốt các nhiệm vụ trải nghiệm và biết chia sẻ cùng bạn."],
+  "TNXP_H": ["Tham gia đầy đủ các hoạt động của lớp. Hợp tác tốt với bạn bè.", "Biết cách giải quyết các tình huống trải nghiệm đơn giản."]
+}
